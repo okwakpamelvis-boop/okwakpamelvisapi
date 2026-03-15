@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: hazy-measurement-api
+    runtime: python
+    region: oregon
+    pythonVersion: "3.12.3"
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn -k uvicorn.workers.UvicornWorker main:app --bind 0.0.0.0:$PORT"
